@@ -27,9 +27,9 @@ struct YearMonthPicker: View {
          startYear: Int = defaultStartYear, startMonth: Int = defaultStartMonth,
          stopYear: Int = defaultStopYear, stopMonth: Int = defaultStopMonth) {
         self._selectedDate = selectedDate
-        let now = YearMonthPicker.getNowYearMonth()
-        self._currentYear = State(initialValue: now.year)
-        self._currentMonth = State(initialValue: now.month)
+        let components = Calendar.current.dateComponents([.year, .month], from: selectedDate.wrappedValue)
+        self._currentYear = State(initialValue: components.year ?? YearMonthPicker.defaultStartYear)
+        self._currentMonth = State(initialValue: components.month ?? YearMonthPicker.defaultStartMonth)
         self.startYear = startYear
         self.startMonth = startMonth
         self.stopYear = stopYear
@@ -77,15 +77,18 @@ struct YearMonthPicker: View {
                 }
             )
         }
+        .onAppear {
+            updateSelectedDate()
+        }
         .onChange(of: [currentYear, currentMonth]) { oldValue, newValue in
             updateSelectedDate()
         }
     }
     
     static func getNowYearMonth() -> (year: Int, month: Int) {
-        let components = Calendar.current.dateComponents([.year, .month], from: Date())
-        let year = components.year ?? 2000
-        let month = components.month ?? 1
+        let components = Calendar.current.dateComponents([.year, .month], from: .now)
+        let year = components.year ?? YearMonthPicker.defaultStartYear
+        let month = components.month ?? YearMonthPicker.defaultStartMonth
         return (year, month)
     }
     

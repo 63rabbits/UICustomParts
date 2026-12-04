@@ -15,10 +15,8 @@ enum SegmentEnum: String, SegmentPickerElement {
 
 struct ContentView: View {
     @State private var selectedSegment: SegmentEnum = .one
-    @State private var selectedDate = {
-        return Calendar.current.dateInterval(of: .month, for: .now)!.start
-    }()
-
+    @State private var selectedDate: Date = .now
+    
     var body: some View {
         
         ScrollView {
